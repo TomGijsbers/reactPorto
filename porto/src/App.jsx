@@ -3,6 +3,7 @@ import AppRoutes from "./Routes";
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import NavBar from "./component/Nav";
 import Footer from "./component/Footer";
+import "./App.css";
 
 export const ThemeContext = createContext({
   darkMode: false,
@@ -64,7 +65,9 @@ function App() {
     <ThemeContext.Provider value={{ darkMode, toggleDarkMode }}>
       <ThemeProvider theme={theme}>
         <NavBar darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
-        <AppRoutes />
+        <div className="app-content">
+          <AppRoutes />
+        </div>
         <Footer />
       </ThemeProvider>
     </ThemeContext.Provider>

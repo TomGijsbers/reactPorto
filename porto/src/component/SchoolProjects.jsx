@@ -1,60 +1,56 @@
-import { useEffect, useState } from "react";
-import { getProjects } from "../apis/ProjectApi";
+import React, { useState } from "react";
+import { portfolioProjects } from "../data/portfolioData";
 import ProjectCard from "./ProjectCard";
 import "../views/css/ProjectCard.css";
-import "../views/css/SchoolProjects.css"; // Added import for specific section styles
+import "../views/css/SchoolProjects.css";
 
 const SchoolProjects = () => {
-  const [projects, setProjects] = useState([]);
-  const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    getProjects()
-      .then((res) => {
-        setProjects(res.data);
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.error(err);
-        setError("Fout bij het laden van projecten.");
-        setLoading(false);
-      });
-  }, []);
-
-  // Render loading skeletons while data is being fetched
-  const renderSkeletons = () => {
-    return Array.from({ length: 3 }).map((_, index) => (
-      <div className="loading-skeleton" key={`skeleton-${index}`}></div>
-    ));
-  };
+  const [projects] = useState(() =>
+    Array.isArray(portfolioProjects) ? portfolioProjects : []
+  );
 
   return (
-    <div className="projects-container">
-      <h2 className="projects-title">School Projects</h2>
+    <section className="projects-container" aria-labelledby="projects-heading">
+      <header className="projects-hero-card">
+        <div className="projects-hero-meta">
+          <span className="bento-section-label">01 // PORTFOLIO &amp; REALISATIES</span>
+          <span className="projects-count-badge">
+            {projects.length} Projecten
+          </span>
+        </div>
+        <h1 id="projects-heading" className="projects-title">
+          Software &amp; Engineering Projecten
+        </h1>
+        <p className="projects-subtitle">
+          Een selectie van gerealiseerde full-stack applicaties, cloud-migraties,
+          IoT-systemen en procesanalyses. Elk project combineert schaalbare
+          architectuur met concrete praktijkwaarde.
+        </p>
+      </header>
 
-      {error && (
-        <div className="error-message">{error}</div>
-      )}
-
-      <div className="projects-grid">
-        {loading ? (
-          renderSkeletons()
-        ) : projects.length > 0 ? (
-          projects.map((project) => (
+      {projects.length > 0 ? (
+        <div className="projects-grid">
+          {projects.map((project) => (
             <ProjectCard
               key={project.id}
+              code={project.code}
+              category={project.category}
               title={project.title}
               summary={project.summary}
               technologies={project.technologies}
               link={project.link}
+              githubUrl={project.githubUrl}
+              docUrl={project.docUrl}
+              docLabel={project.docLabel}
             />
-          ))
-        ) : (
-          <div className="empty-message">Geen projecten beschikbaar op dit moment.</div>
-        )}
-      </div>
-    </div>
+          ))}
+        </div>
+      ) : (
+        <div className="empty-message">
+          Geen projecten beschikbaar op dit moment.
+        </div>
+      )}
+    </section>
   );
 };
 

@@ -8,9 +8,9 @@ const Projects = () => {
 
   return (
     <div className={darkMode ? "dark-mode" : ""}>
-      <div className="home-container" style={{ paddingTop: "2rem" }}>
+      <main className="home-container">
         <SchoolProjects />
-      </div>
+      </main>
     </div>
   );
 };

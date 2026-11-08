@@ -1,131 +1,98 @@
-/* Modern Vibrant Green Glassmorphism School Projects Section */
+/* Industrial Precision Bento Styling — Projects Section */
 
 .projects-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 60px 24px;
-  }
-  
-  .projects-title {
-    font-size: 3rem;
-    font-weight: 900;
-    margin-bottom: 3rem;
-    /* Gradient text */
-    background: linear-gradient(135deg, #166534 0%, #15803d 50%, #22c55e 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    position: relative;
-    display: inline-block;
-    letter-spacing: -1px;
-  }
-  
-  .projects-title::after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 0;
-    width: 60px;
-    height: 6px;
-    background: linear-gradient(90deg, #16a34a, #22c55e);
-    border-radius: 3px;
-  }
-  
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 0 2.5rem;
+}
+
+.projects-hero-card {
+  background: var(--surface-hero);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-card, rgba(22, 163, 74, 0.18));
+  border-radius: 16px;
+  padding: 2.25rem;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.projects-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+.projects-hero-meta .bento-section-label {
+  margin-bottom: 0;
+}
+
+.projects-count-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  background: var(--surface-pill, #dcfce7);
+  border: 1px solid var(--border-accent);
+  border-radius: 8px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-primary, #15803d);
+}
+
+.projects-title {
+  font-size: clamp(2rem, 3.5vw, 2.85rem);
+  font-weight: 700;
+  margin: 0 0 0.75rem 0;
+  background: var(--accent-heading-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.projects-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-secondary, #1e293b);
+  max-width: 72ch;
+  margin: 0;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: var(--surface-card);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  color: var(--text-muted, #475569);
+  font-size: 1.05rem;
+}
+
+@media screen and (max-width: 1024px) {
   .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 24px; /* Changed from 32px to match Bento Grid gap */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   }
-  
-  .error-message {
-    color: #e53e3e;
-    margin-bottom: 16px;
-    padding: 12px 16px;
-    border-radius: 8px;
-    background: rgba(229, 62, 62, 0.1);
-    border: 1px solid rgba(229, 62, 62, 0.2);
+}
+
+@media screen and (max-width: 768px) {
+  .projects-hero-card {
+    padding: 1.5rem;
   }
-  
-  .loading-skeleton {
-    background: linear-gradient(90deg, rgba(255,255,255,0.5), rgba(255,255,255,0.8), rgba(255,255,255,0.5));
-    background-size: 200% 100%;
-    animation: loading-wave 1.5s ease-in-out infinite;
-    border-radius: 24px;
-    height: 350px;
-    border: 1px solid rgba(255,255,255,0.5);
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
-  
-  @keyframes loading-wave {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
-  }
-  
-  .empty-message {
-    text-align: center;
-    padding: 40px 0;
-    color: #64748b;
-    font-size: 1.1rem;
-  }
-  
-  /* Responsive adjustments */
-  @media (max-width: 1024px) {
-    .projects-grid {
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    }
-    
-    .projects-title {
-      font-size: 2.5rem;
-    }
-  }
-  
-  @media (max-width: 768px) {
-    .projects-grid {
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-    
-    .projects-title {
-      font-size: 2.2rem;
-    }
-    
-    .projects-container {
-      padding: 40px 20px;
-    }
-    
-    .loading-skeleton {
-      height: 300px;
-    }
-  }
-  
-  @media (max-width: 480px) {
-    .projects-grid {
-      grid-template-columns: 1fr;
-    }
-    
-    .projects-title {
-      font-size: 1.8rem;
-    }
-    
-    .projects-container {
-      padding: 24px 16px;
-    }
-  }
-  
-  /* Dark mode styles */
-  body.dark-mode .projects-title {
-    background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  
-  body.dark-mode .projects-title::after {
-    background: linear-gradient(90deg, #22c55e, #4ade80);
-  }
-  
-  body.dark-mode .empty-message {
-    color: #94a3b8;
-  }
-  
-  body.dark-mode .loading-skeleton {
-    background: linear-gradient(90deg, rgba(30, 41, 59, 0.5), rgba(51, 65, 85, 0.5), rgba(30, 41, 59, 0.5));
-    border-color: rgba(255, 255, 255, 0.05);
-  }
+}
