@@ -1,17 +1,40 @@
-import { useEffect } from 'react';
+import { createContext, useEffect, useMemo, useState } from 'react';
 import AppRoutes from "./Routes";
-import 'bootstrap/dist/css/bootstrap.min.css';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
+import NavBar from "./component/Nav";
 import Footer from "./component/Footer";
 
-// Create a theme with both light and dark mode support
-const theme = createTheme({
-  palette: {
-    mode: 'light', // Default to light mode
-  },
+export const ThemeContext = createContext({
+  darkMode: false,
+  toggleDarkMode: () => {},
 });
 
 function App() {
+  const [darkMode, setDarkMode] = useState(() => {
+    return localStorage.getItem('darkMode') === 'true';
+  });
+
+  const toggleDarkMode = () => {
+    setDarkMode((prev) => !prev);
+  };
+
+  useEffect(() => {
+    const mode = darkMode ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', mode);
+    document.body.classList.toggle('dark-mode', darkMode);
+    localStorage.setItem('darkMode', String(darkMode));
+  }, [darkMode]);
+
+  const theme = useMemo(
+    () =>
+      createTheme({
+        palette: {
+          mode: darkMode ? 'dark' : 'light',
+        },
+      }),
+    [darkMode]
+  );
+
   useEffect(() => {
     // Add Google Analytics
     // Create script for gtag.js
@@ -38,10 +61,13 @@ function App() {
   }, []); // Empty dependency array means this runs once on mount
 
   return (
-    <ThemeProvider theme={theme}>
-      <AppRoutes />
-      <Footer />
-    </ThemeProvider>
+    <ThemeContext.Provider value={{ darkMode, toggleDarkMode }}>
+      <ThemeProvider theme={theme}>
+        <NavBar darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+        <AppRoutes />
+        <Footer />
+      </ThemeProvider>
+    </ThemeContext.Provider>
   );
 }
 

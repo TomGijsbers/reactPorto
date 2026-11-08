@@ -1,4 +1,4 @@
-/* 🔹 Toggle Switch */
+/* Toggle Switch */
 .switch {
     position: relative;
     display: inline-block;
@@ -19,8 +19,8 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: #ccc;
-    transition: 0.4s;
+    background-color: #64748b;
+    transition: background-color 0.3s ease;
     border-radius: 24px;
 }
 
@@ -31,83 +31,72 @@
     width: 16px;
     left: 4px;
     bottom: 4px;
-    background-color: white;
-    transition: 0.4s;
+    background-color: #ffffff;
+    transition: transform 0.3s ease;
     border-radius: 50%;
 }
 
 input:checked + .slider {
-    background-color: #4caf50;
+    background-color: #15803d;
+}
+
+[data-theme="dark"] input:checked + .slider,
+body.dark-mode input:checked + .slider {
+    background-color: #22c55e;
+}
+
+input:focus-visible + .slider {
+    outline: 2px solid var(--focus-ring, #15803d);
+    outline-offset: 2px;
 }
 
 input:checked + .slider:before {
     transform: translateX(26px);
 }
 
-/* 🔹 Label naast de toggle */
-.theme-label {
-    margin-left: 10px;
-    font-weight: bold;
-    vertical-align: middle;
-}
-
-/* 🔹 Light Mode (default) */
-body {
-    background-color: #bcddcf !important;
-    color: #333;
-    transition: all 0.3s ease;
-}
-
-/* 🔹 Dark Mode */
-body.dark-mode {
-    background-color: #ab2b2b !important;
-    color: #e0e0e0;
-}
-
-/* Update card styles for dark mode */
-.dark-mode .construction-card {
-    background: #2a2a2a;
-    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.5);
-    color: #e0e0e0;
-}
-
-.dark-mode .construction-card h1,
-.dark-mode .construction-card p,
-.dark-mode .construction-card li {
-    color: #e0e0e0;
-}
-
-.dark-mode tabs {
-    background-color: #2a2a2a;
-    color: #e0e0e0;
-}
-
-.dark-mode a {
-    color: #66b2ff;
-}
-.dark-mode p {
-    color: #000000;
-}
-.dark-mode gallery-body {
-    background-color: #2a2a2a;
-    color: #e0e0e0;
-}
-
-/* 🔹 ThemeToggle netjes uitlijnen in de NavBar */
+/* ThemeToggle container in NavBar */
 .theme-toggle {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 5px;
+    padding: 6px 10px;
+    color: var(--text-primary, #0f172a);
 }
 
 .theme-toggle .theme-label {
-    color: inherit;
-    font-weight: bold;
-    margin-left: 5px;
+    color: var(--text-primary, #0f172a);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.85rem;
+    font-weight: 600;
+    vertical-align: middle;
 }
 
 .theme-toggle input {
     cursor: pointer;
 }
+
+/* Dark mode ondersteuning voor overige componenten (Game / Art) zonder conflicterende !important hacks */
+[data-theme="dark"] .construction-card,
+body.dark-mode .construction-card {
+    background: var(--surface-card, rgba(15, 23, 42, 0.82));
+    box-shadow: var(--shadow-card);
+    border-color: var(--border-card);
+    color: var(--text-primary, #f8fafc);
+}
+
+[data-theme="dark"] .construction-card h1,
+[data-theme="dark"] .construction-card p,
+[data-theme="dark"] .construction-card li,
+body.dark-mode .construction-card h1,
+body.dark-mode .construction-card p,
+body.dark-mode .construction-card li {
+    color: var(--text-primary, #f8fafc);
+}
+
+[data-theme="dark"] .gallery-body,
+body.dark-mode .gallery-body {
+    background-color: #1e293b;
+    color: var(--text-primary, #f8fafc);
+}
+
 

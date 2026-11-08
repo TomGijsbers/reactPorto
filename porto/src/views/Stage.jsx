@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import NavBar from "../component/Nav";
+import React, { useContext, useState } from "react";
+import { ThemeContext } from "../App";
 import "./css/Stage.css";
 
 // We slaan NOOIT een wachtwoord in plaintext op.
@@ -15,13 +15,11 @@ const hashPassword = async (password) => {
 };
 
 const Stage = () => {
-  const [darkMode, setDarkMode] = useState(false);
+  const { darkMode } = useContext(ThemeContext);
   const [modal, setModal] = useState({ open: false, fileKey: "", label: "" });
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-
-  const toggleDarkMode = () => setDarkMode(!darkMode);
 
   const FILES = {
     pva: "/documents/PVA_TomGijsbers.pdf",
@@ -62,8 +60,6 @@ const Stage = () => {
 
   return (
     <div className={darkMode ? "dark-mode" : ""}>
-      <NavBar darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
-
       {modal.open && (
         <div className="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
           <div className="modal-box" onClick={(e) => e.stopPropagation()}>

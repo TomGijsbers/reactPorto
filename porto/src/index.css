@@ -1,11 +1,40 @@
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
-  color: #000000;
-  background-color: #242424;
+  /* Light Mode Semantic Tokens (Vibrant Green + WCAG AA/AAA compliant) */
+  --bg-primary: #f0fdf4;
+  --bg-mesh:
+    radial-gradient(at 0% 0%, rgba(74, 222, 128, 0.38) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(22, 163, 74, 0.2) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(134, 239, 172, 0.38) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(21, 128, 61, 0.2) 0px, transparent 50%);
+  --surface-card: rgba(255, 255, 255, 0.78);
+  --surface-card-hover: rgba(255, 255, 255, 0.92);
+  --surface-hero: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(220, 252, 231, 0.65));
+  --surface-nav: rgba(255, 255, 255, 0.8);
+  --surface-pill: #dcfce7;
+  --border-card: rgba(22, 163, 74, 0.18);
+  --border-accent: rgba(21, 128, 61, 0.35);
+
+  /* Text Tokens (Light Mode: >= 7:1 contrast on light surfaces) */
+  --text-primary: #0f172a;
+  --text-secondary: #1e293b;
+  --text-muted: #475569;
+
+  /* Brand & Accent Tokens */
+  --accent-primary: #15803d;
+  --accent-strong: #166534;
+  --accent-heading-gradient: linear-gradient(135deg, #166534 0%, #15803d 50%, #22c55e 100%);
+  --action-card-bg: linear-gradient(145deg, #15803d 0%, #166534 100%);
+  --action-card-text: #ffffff;
+  --action-card-border: rgba(255, 255, 255, 0.25);
+
+  --shadow-card: 0 16px 36px -6px rgba(15, 23, 42, 0.07);
+  --focus-ring: #15803d;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -13,53 +42,48 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+[data-theme="dark"],
+body.dark-mode {
+  /* Dark Mode Semantic Tokens (WCAG AA/AAA compliant) */
+  --bg-primary: #0b1120;
+  --bg-mesh:
+    radial-gradient(at 0% 0%, rgba(22, 163, 74, 0.14) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(21, 128, 61, 0.14) 0px, transparent 50%);
+  --surface-card: rgba(15, 23, 42, 0.82);
+  --surface-card-hover: rgba(30, 41, 59, 0.92);
+  --surface-hero: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(20, 83, 45, 0.25));
+  --surface-nav: rgba(15, 23, 42, 0.85);
+  --surface-pill: rgba(30, 41, 59, 0.85);
+  --border-card: rgba(148, 163, 184, 0.16);
+  --border-accent: rgba(74, 222, 128, 0.35);
+
+  /* Text Tokens (Dark Mode: >= 11:1 contrast on #0f172a) */
+  --text-primary: #f8fafc;
+  --text-secondary: #e2e8f0;
+  --text-muted: #cbd5e1;
+
+  /* Brand & Accent Tokens (Dark Mode: #4ade80 on #0f172a = 10.5:1) */
+  --accent-primary: #4ade80;
+  --accent-strong: #22c55e;
+  --accent-heading-gradient: linear-gradient(135deg, #86efac 0%, #4ade80 50%, #22c55e 100%);
+  --action-card-bg: linear-gradient(145deg, #14532d 0%, #052e16 100%);
+  --action-card-text: #f8fafc;
+  --action-card-border: rgba(74, 222, 128, 0.35);
+
+  --shadow-card: 0 20px 40px rgba(0, 0, 0, 0.45);
+  --focus-ring: #4ade80;
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
   min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-/* Make ALL paragraphs BOLD and readable */
-
-
-
-
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  background-color: var(--bg-primary);
+  background-image: var(--bg-mesh);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 
-
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
-}

@@ -1,14 +1,12 @@
-/* Modern Vibrant Green Glassmorphism Navigation */
+/* Navigation Styling with Semantic Theme Tokens (WCAG AA/AAA) */
 
 .luxury-nav {
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--surface-nav, rgba(255, 255, 255, 0.82));
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  box-shadow: 
-    0 4px 30px rgba(0, 0, 0, 0.03),
-    inset 0 -1px 0 0 rgba(255, 255, 255, 0.8);
-  border-bottom: none;
-  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  border-bottom: 1px solid var(--border-card, rgba(15, 23, 42, 0.1));
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -25,82 +23,65 @@
 }
 
 .brand-logo {
-  font-weight: 800;
-  font-size: 1.5rem;
-  /* Vibrant Gradient matching Home.css */
-  background: linear-gradient(135deg, #166534 0%, #15803d 50%, #22c55e 100%);
+  font-weight: 700;
+  font-size: 1.4rem;
+  background: var(--accent-heading-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   letter-spacing: -0.5px;
-  transition: all 0.3s ease;
+  transition: transform 0.25s ease;
   text-decoration: none;
   display: inline-block;
-  filter: drop-shadow(0 1px 2px rgba(22, 163, 74, 0.1));
 }
 
 .brand-logo:hover {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 .nav-links {
   display: flex;
-  gap: 16px;
+  gap: 12px;
 }
 
 .nav-button {
-  border-radius: 50px; /* Rounded pills like buttons */
-  padding: 8px 20px;
+  border-radius: 50px;
+  padding: 8px 18px;
   text-transform: none;
   font-weight: 600;
   font-size: 0.95rem;
-  letter-spacing: 0.5px;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
   position: relative;
   overflow: hidden;
-  color: #374151;
+  color: var(--text-secondary, #334155);
   text-decoration: none;
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
   cursor: pointer;
   display: inline-block;
 }
 
 .nav-button:hover {
-  background: rgba(22, 163, 74, 0.1);
-  transform: translateY(-2px);
-  color: #15803d;
+  background: var(--surface-pill, #f0fdf4);
+  color: var(--accent-primary, #15803d);
 }
 
 .nav-button.active {
-  background: rgba(22, 163, 74, 0.2);
-  color: #115e22;
+  background: var(--surface-pill, #f0fdf4);
+  color: var(--accent-primary, #15803d);
   font-weight: 700;
-  box-shadow: inset 0 0 0 1px rgba(22, 163, 74, 0.5);
-}
-.nav-button::after {
-  content: "";
-  position: absolute;
-  bottom: 5px;
-  left: 50%;
-  width: 0%;
-  height: 2px;
-  background: linear-gradient(90deg, #16a34a, #22c55e);
-  transition: all 0.3s ease;
-  border-radius: 2px;
-  transform: translateX(-50%);
-  opacity: 0;
+  border-color: var(--border-accent);
 }
 
-.nav-button:hover::after {
-  width: 60%;
-  opacity: 1;
+.nav-button:focus-visible {
+  outline: 2px solid var(--focus-ring, #15803d);
+  outline-offset: 2px;
 }
 
 .menu-button {
   display: none;
   background: transparent;
   border: none;
-  color: #1a2138;
+  color: var(--text-primary, #0f172a);
   padding: 8px;
   cursor: pointer;
   border-radius: 8px;
@@ -110,9 +91,9 @@
   width: 250px;
   padding: 24px;
   height: 100%;
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--surface-nav, rgba(255, 255, 255, 0.95));
   backdrop-filter: blur(20px);
-  border-right: 1px solid rgba(255, 255, 255, 0.8);
+  border-right: 1px solid var(--border-card);
 }
 
 .drawer-nav-list {
@@ -130,11 +111,8 @@
   padding: 12px 16px;
   text-transform: none;
   font-weight: 600;
-  letter-spacing: 0.5px;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-  color: #374151;
+  transition: all 0.25s ease;
+  color: var(--text-secondary, #334155);
   width: 100%;
   text-align: left;
   display: block;
@@ -145,87 +123,20 @@
 }
 
 .drawer-nav-button:hover {
-  background: rgba(22, 163, 74, 0.1);
-  color: #15803d;
-}
-
-.theme-toggle {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 8px;
-  border-radius: 50%;
-  transition: all 0.3s ease;
-  color: #374151;
-}
-
-.theme-toggle:hover {
-  background: rgba(22, 163, 74, 0.1);
-  color: #15803d;
+  background: var(--surface-pill);
+  color: var(--accent-primary);
 }
 
 @media (max-width: 768px) {
   .nav-links {
     display: none;
   }
-  
+
   .menu-button {
     display: block;
   }
-  
+
   .nav-container {
     padding: 10px 16px;
   }
-}
-
-/* Dark mode styles */
-body.dark-mode .luxury-nav {
-  background: rgba(15, 23, 42, 0.7);
-  box-shadow: 
-    0 4px 30px rgba(0, 0, 0, 0.2),
-    inset 0 -1px 0 0 rgba(255, 255, 255, 0.1);
-  border-bottom: none;
-}
-
-body.dark-mode .brand-logo {
-  background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.2));
-}
-
-body.dark-mode .nav-button {
-  color: #e2e8f0;
-}
-
-body.dark-mode .nav-button:hover {
-  background: rgba(34, 197, 94, 0.15);
-  color: #4ade80;
-}
-
-body.dark-mode .nav-button::after {
-  background: linear-gradient(90deg, #22c55e, #4ade80);
-}
-
-body.dark-mode .drawer {
-  background: rgba(15, 23, 42, 0.85);
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-body.dark-mode .drawer-nav-button {
-  color: #e2e8f0;
-}
-
-body.dark-mode .drawer-nav-button:hover {
-  background: rgba(34, 197, 94, 0.15);
-  color: #4ade80;
-}
-
-body.dark-mode .theme-toggle {
-  color: #e2e8f0;
-}
-
-body.dark-mode .theme-toggle:hover {
-  background: rgba(34, 197, 94, 0.15);
-  color: #4ade80;
 }

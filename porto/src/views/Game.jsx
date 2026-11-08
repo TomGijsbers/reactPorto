@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import NavBar from "../component/Nav";
 import { getQoutes } from "../apis/philoApi";
 import "./css/Game.css"; // Make sure to import the CSS
 
@@ -47,7 +46,6 @@ const Game = () => {
 
     return (
         <>
-            <NavBar />
             <div className="construction-card">
                 <h1 className="game-title">🀄 Let's play a game 🧩</h1>
                 <p>Hieronder spelen we een spelletje waarbij je het goede woord moet zoeken:</p>
