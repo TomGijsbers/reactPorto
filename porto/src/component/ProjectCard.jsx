@@ -1,4 +1,5 @@
 import React from "react";
+import { trackEvent } from "../utils/analytics";
 import "../views/css/ProjectCard.css";
 
 const ProjectCard = ({
@@ -13,6 +14,16 @@ const ProjectCard = ({
   docLabel,
 }) => {
   const hasActions = Boolean(githubUrl || link || docUrl);
+
+  const handleProjectClick = (actionType, targetUrl) => {
+    trackEvent("project_click", {
+      project_code: code || "",
+      project_title: title,
+      project_category: category || "",
+      action_type: actionType,
+      target_url: targetUrl,
+    });
+  };
 
   return (
     <article className="project-card">
@@ -50,6 +61,7 @@ const ProjectCard = ({
                 rel="noopener noreferrer"
                 className="project-button secondary"
                 aria-label={`Bekijk GitHub voor ${title}`}
+                onClick={() => handleProjectClick("github", githubUrl)}
               >
                 <svg
                   aria-hidden="true"
@@ -72,6 +84,7 @@ const ProjectCard = ({
                 rel="noopener noreferrer"
                 className="project-button primary"
                 aria-label={`Open ${docLabel || "documentatie"} voor ${title}`}
+                onClick={() => handleProjectClick("document", docUrl)}
               >
                 <svg
                   aria-hidden="true"
@@ -101,6 +114,7 @@ const ProjectCard = ({
                 rel="noopener noreferrer"
                 className="project-button primary"
                 aria-label={`Bekijk project ${title}`}
+                onClick={() => handleProjectClick("live_demo", link)}
               >
                 <span>Live Demo</span>
                 <svg

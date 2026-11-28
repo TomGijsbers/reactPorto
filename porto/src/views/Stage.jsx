@@ -1,5 +1,6 @@
 import React, { useContext, useState } from "react";
 import { ThemeContext } from "../App";
+import { trackEvent } from "../utils/analytics";
 import "./css/Stage.css";
 
 // We slaan NOOIT een wachtwoord in plaintext op.
@@ -28,6 +29,10 @@ const Stage = () => {
   };
 
   const openModal = (fileKey, label) => {
+    trackEvent("stage_doc_modal_open", {
+      document_key: fileKey,
+      document_label: label,
+    });
     setModal({ open: true, fileKey, label });
     setInput("");
     setError("");
@@ -48,11 +53,20 @@ const Stage = () => {
     const hashedInput = await hashPassword(input);
     
     if (hashedInput !== PASSWORD_HASH) {
+      trackEvent("stage_doc_auth_failed", {
+        document_key: modal.fileKey,
+        document_label: modal.label,
+      });
       setError("Ongeldig wachtwoord.");
       setInput("");
       return;
     }
-    
+
+    trackEvent("stage_doc_open", {
+      document_key: modal.fileKey,
+      document_label: modal.label,
+    });
+
     // Open in nieuw tabblad in plaats van direct downloaden
     window.open(FILES[modal.fileKey], "_blank");
     closeModal();

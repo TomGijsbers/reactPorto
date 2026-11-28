@@ -1,6 +1,7 @@
 import React, { useContext } from "react";
 import { Link } from "react-router-dom";
 import { ThemeContext } from "../App";
+import { trackEvent } from "../utils/analytics";
 import "./css/Home.css";
 import "../tailwind.css";
 
@@ -46,10 +47,30 @@ const Home = () => {
             </p>
 
             <div className="hero-cta-group">
-              <Link to="/projects" className="bento-btn primary">
+              <Link
+                to="/projects"
+                className="bento-btn primary"
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    cta_label: "Bekijk Projecten",
+                    destination: "/projects",
+                    link_location: "home_hero",
+                  })
+                }
+              >
                 Bekijk Projecten
               </Link>
-              <Link to="/stage" className="bento-btn secondary">
+              <Link
+                to="/stage"
+                className="bento-btn secondary"
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    cta_label: "Bekijk Stage",
+                    destination: "/stage",
+                    link_location: "home_hero",
+                  })
+                }
+              >
                 Bekijk Stage
               </Link>
             </div>

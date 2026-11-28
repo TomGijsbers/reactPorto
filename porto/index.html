@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="nl">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tom Gijsbers Portfolio</title>
+    <title>Tom Gijsbers — Full-Stack Software Engineer</title>
     <!-- Google Fonts: IBM Plex Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,14 +12,32 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <!-- Google Analytics (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER"></script>
+    <!-- Google Analytics 4 (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JL7N7BJT5T"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      function gtag() { dataLayer.push(arguments); }
+      window.gtag = gtag;
 
-      gtag('config', 'G-PLACEHOLDER');
+      (function () {
+        var host = window.location.hostname;
+        var isLocal = host === 'localhost' || host === '127.0.0.1' || host === '::1';
+        var debugQuery = window.location.search.indexOf('ga_debug=true') !== -1;
+        var debugStored = false;
+        try {
+          if (debugQuery) sessionStorage.setItem('ga_debug', 'true');
+          debugStored = sessionStorage.getItem('ga_debug') === 'true';
+        } catch (e) {}
+
+        var debugMode = debugQuery || debugStored;
+        if (!isLocal || debugMode) {
+          gtag('js', new Date());
+          gtag('config', 'G-JL7N7BJT5T', {
+            send_page_view: false,
+            debug_mode: debugMode
+          });
+        }
+      })();
     </script>
   </head>
   <body>

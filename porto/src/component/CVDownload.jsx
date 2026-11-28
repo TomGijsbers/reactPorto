@@ -1,5 +1,6 @@
-import React, { useContext } from "react";
-import "./CVDownload.css"; // We'll create this CSS file
+import React from "react";
+import { trackEvent } from "../utils/analytics";
+import "./CVDownload.css";
 
 const cvPDF = "/documents/CV-TomGijsbers-1.pdf";
 
@@ -17,15 +18,12 @@ const CVDownload = ({ darkMode }) => {
           target="_blank"
           rel="noopener noreferrer"
           className="cv-button"
-          onClick={() => {
-            if (window.gtag) {
-              window.gtag('event', 'view_cv', {
-                event_category: 'CV',
-                event_label: 'CV View Button',
-                value: 1
-              });
-            }
-          }}
+          onClick={() =>
+            trackEvent("view_cv", {
+              file_name: "CV-TomGijsbers-1.pdf",
+              link_location: "about_page",
+            })
+          }
         >
           CV Bekijken
         </a>
@@ -33,6 +31,12 @@ const CVDownload = ({ darkMode }) => {
         <a
           href="mailto:tom.gijsbers@outlook.com"
           className="cv-button"
+          onClick={() =>
+            trackEvent("contact_click", {
+              method: "email",
+              link_location: "about_page",
+            })
+          }
         >
           Contact Opnemen
         </a>
